@@ -7,14 +7,13 @@ else
 	make-menu
 endif
 
-git: edit
-	git add .
-	git diff --cached --quiet || git commit
-	git pull
-	git push 
+
+.PHONY: git 
+git:  ## Stage, commit (with editor), rebase-pull, push , status
+	git add -A
+	git diff-index --quiet HEAD || git commit
+	git pull --rebase
+	git push origin
+	git push github
 	git status
-	
-edit:
-	notepad++ Makefile
-	
-		
+
